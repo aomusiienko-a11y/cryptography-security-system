@@ -1,0 +1,46 @@
+name: Cryptography Performance Benchmark
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Prepare reports
+        run: mkdir -p reports
+
+      - name: Run performance benchmark
+        run: |
+          python benchmark.py | tee reports/benchmark-output.txt
+
+      - name: Publish benchmark summary
+        run: |
+          cat reports/benchmark-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload benchmark reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cryptography-benchmark-reports
+          path: reports/
