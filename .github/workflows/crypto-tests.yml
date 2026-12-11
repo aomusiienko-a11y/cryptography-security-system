@@ -1,0 +1,64 @@
+name: Cryptography Security Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crypto-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Prepare reports
+        run: mkdir -p reports
+
+      - name: Run automated security tests
+        run: |
+          python -m pytest tests/ -v \
+            --junitxml=reports/tests.xml
+
+      - name: Demonstrate symmetric encryption
+        run: |
+          python symmetric.py | tee reports/aes-demo.txt
+
+      - name: Demonstrate asymmetric encryption
+        run: |
+          python asymmetric.py | tee reports/rsa-demo.txt
+
+      - name: Demonstrate hybrid encryption
+        run: |
+          python hybrid.py | tee reports/hybrid-demo.txt
+
+      - name: Demonstrate key management
+        run: |
+          python key_manager.py | tee reports/key-demo.txt
+
+      - name: Demonstrate console application
+        run: |
+          printf "0\n" | python main.py \
+            | tee reports/console-demo.txt
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cryptography-test-reports
+          path: reports/
