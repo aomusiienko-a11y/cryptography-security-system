@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secret keys
+keys/
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+
+# Environment variables
+.env
+.env.*
+
+# Encrypted and decrypted files
+*.enc
+*.dec
+encrypted/
+decrypted/
+
+# Logs
+*.log
+logs/
+
+# Operating system
+.DS_Store
