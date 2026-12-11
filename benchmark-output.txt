@@ -1,0 +1,43 @@
+===========================================================================
+CRYPTOGRAPHY PERFORMANCE BENCHMARK
+===========================================================================
+
+AES BENCHMARK
+AES-256-GCM                  | 256       |       1024 bytes | ENC     0.0125 ms | DEC     0.0125 ms
+AES-256-CBC                  | 256       |       1024 bytes | ENC     0.0276 ms | DEC     0.0242 ms
+AES-256-GCM                  | 256       |     102400 bytes | ENC     0.2390 ms | DEC     0.2468 ms
+AES-256-CBC                  | 256       |     102400 bytes | ENC     0.3850 ms | DEC     0.3312 ms
+AES-256-GCM                  | 256       |    1048576 bytes | ENC     2.0924 ms | DEC     2.4527 ms
+AES-256-CBC                  | 256       |    1048576 bytes | ENC     3.6901 ms | DEC     3.3088 ms
+AES-256-GCM                  | 256       |   10485760 bytes | ENC    21.5166 ms | DEC    24.9663 ms
+AES-256-CBC                  | 256       |   10485760 bytes | ENC    38.3436 ms | DEC    33.8952 ms
+
+RSA BENCHMARK
+RSA-OAEP-SHA256              | 2048      |         32 bytes | ENC     0.0336 ms | DEC     0.6639 ms
+RSA-OAEP-SHA256              | 2048      |        128 bytes | ENC     0.0330 ms | DEC     0.6636 ms
+RSA-OAEP-SHA256              | 2048      |        190 bytes | ENC     0.0325 ms | DEC     0.6967 ms
+RSA-OAEP-SHA256              | 3072      |         32 bytes | ENC     0.0575 ms | DEC     2.0098 ms
+RSA-OAEP-SHA256              | 3072      |        128 bytes | ENC     0.0577 ms | DEC     2.0061 ms
+RSA-OAEP-SHA256              | 3072      |        190 bytes | ENC     0.0561 ms | DEC     2.0638 ms
+RSA-OAEP-SHA256              | 4096      |         32 bytes | ENC     0.0875 ms | DEC     4.5398 ms
+RSA-OAEP-SHA256              | 4096      |        128 bytes | ENC     0.0867 ms | DEC     4.5441 ms
+RSA-OAEP-SHA256              | 4096      |        190 bytes | ENC     0.0896 ms | DEC     4.6591 ms
+
+HYBRID BENCHMARK
+AES-GCM+RSA-OAEP             | 256+2048  |       1024 bytes | ENC     0.0532 ms | DEC     0.6876 ms
+AES-GCM+RSA-OAEP             | 256+2048  |     102400 bytes | ENC     0.2059 ms | DEC     0.9156 ms
+AES-GCM+RSA-OAEP             | 256+2048  |    1048576 bytes | ENC     1.5599 ms | DEC     3.0430 ms
+AES-GCM+RSA-OAEP             | 256+2048  |   10485760 bytes | ENC    21.4804 ms | DEC    25.0865 ms
+AES-GCM+RSA-OAEP             | 256+3072  |       1024 bytes | ENC     0.0772 ms | DEC     2.0357 ms
+AES-GCM+RSA-OAEP             | 256+3072  |     102400 bytes | ENC     0.2222 ms | DEC     2.2625 ms
+AES-GCM+RSA-OAEP             | 256+3072  |    1048576 bytes | ENC     1.4261 ms | DEC     4.4190 ms
+AES-GCM+RSA-OAEP             | 256+3072  |   10485760 bytes | ENC    21.9065 ms | DEC    26.4070 ms
+AES-GCM+RSA-OAEP             | 256+4096  |       1024 bytes | ENC     0.1094 ms | DEC     4.5720 ms
+AES-GCM+RSA-OAEP             | 256+4096  |     102400 bytes | ENC     0.2538 ms | DEC     4.8237 ms
+AES-GCM+RSA-OAEP             | 256+4096  |    1048576 bytes | ENC     1.5474 ms | DEC     7.0678 ms
+AES-GCM+RSA-OAEP             | 256+4096  |   10485760 bytes | ENC    21.5396 ms | DEC    28.9204 ms
+
+Reports generated successfully.
+Configurations: 29
+Measured repetitions: 290
+ALL BENCHMARKS COMPLETED
